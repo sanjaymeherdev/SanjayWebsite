@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Motion Studio · JSON video engine · full feature promo</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0b0d14;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: #eef2f8;
+      line-height: 1.5;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    /* ---------- brand bar ---------- */
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #ff2d6f, #fbbf24);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 24px;
+      color: #0b0d14;
+    }
+
+    .logo-text {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #ffffff, #c0c8e0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .badge {
+      background: #1e2433;
+      padding: 0.45rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #b7c0d6;
+      border: 1px solid #2c3448;
+    }
+
+    /* ---------- hero ---------- */
+    .hero {
+      text-align: center;
+      margin-bottom: 2.8rem;
+    }
+
+    .hero h1 {
+      font-size: 3.3rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #ffffff, #9aa8ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero .subhead {
+      font-size: 1.25rem;
+      color: #9aa5c0;
+      max-width: 760px;
+      margin: 0 auto 0.5rem;
+      font-weight: 400;
+    }
+
+    .hero .tagline {
+      font-size: 0.95rem;
+      color: #6b7a9e;
+      letter-spacing: 0.3px;
+    }
+
+    /* ---------- featured horizontal video ---------- */
+    .featured-video {
+      background: #11151f;
+      border-radius: 28px;
+      padding: 1.2rem;
+      border: 1px solid #232b3a;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.7);
+      margin-bottom: 3.5rem;
+    }
+
+    .video-wrapper {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #000;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 0.5rem 0.2rem;
+      color: #b7c0d6;
+      font-size: 0.95rem;
+    }
+
+    .video-caption span {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ---------- section title ---------- */
+    .section-title {
+      font-size: 1.7rem;
+      font-weight: 700;
+      margin-bottom: 1.6rem;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title .accent {
+      width: 6px;
+      height: 30px;
+      background: #ff2d6f;
+      border-radius: 20px;
+      display: inline-block;
+    }
+
+    /* ---------- vertical grid ---------- */
+    .vertical-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.8rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .vertical-card {
+      background: #11151f;
+      border-radius: 24px;
+      padding: 1rem;
+      border: 1px solid #232b3a;
+      transition: transform 0.2s ease, border-color 0.2s;
+      box-shadow: 0 18px 30px -10px rgba(0, 0, 0, 0.6);
+    }
+
+    .vertical-card:hover {
+      border-color: #ff2d6f;
+      transform: translateY(-4px);
+    }
+
+    .vertical-wrapper {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #000;
+      aspect-ratio: 9 / 16;
+      width: 100%;
+    }
+
+    .vertical-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .vertical-caption {
+      padding: 0.8rem 0.4rem 0.2rem;
+      font-size: 0.9rem;
+      color: #b7c0d6;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    /* ---------- pricing + contact ---------- */
+    .pricing-contact {
+      background: linear-gradient(145deg, #0f131f, #151b2b);
+      border-radius: 40px;
+      padding: 2.5rem 2.2rem;
+      border: 1px solid #2a3347;
+      box-shadow: 0 20px 35px -10px #00000080;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .price-block h2 {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1.2;
+      background: linear-gradient(135deg, #fbbf24, #ff2d6f);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.2rem;
+    }
+
+    .price-block .sub {
+      font-size: 1.1rem;
+      color: #9aa5c0;
+    }
+
+    .price-block .one-time {
+      font-size: 0.9rem;
+      background: #1e2a3a;
+      display: inline-block;
+      padding: 0.25rem 1.2rem;
+      border-radius: 40px;
+      margin-top: 0.7rem;
+      color: #b0c4de;
+      border: 1px solid #2f3e58;
+    }
+
+    .contact-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.9rem;
+    }
+
+    .whatsapp-btn {
+      background: #25D366;
+      color: #0b0d14;
+      font-weight: 700;
+      padding: 1rem 2.2rem;
+      border-radius: 60px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.25rem;
+      transition: background 0.2s, transform 0.1s;
+      box-shadow: 0 12px 20px -8px #25d36680;
+      border: none;
+    }
+
+    .whatsapp-btn:hover {
+      background: #20b859;
+      transform: scale(1.02);
+    }
+
+    .whatsapp-btn svg {
+      width: 26px;
+      height: 26px;
+      fill: #0b0d14;
+    }
+
+    .contact-note {
+      font-size: 1rem;
+      color: #9aa5c0;
+    }
+
+    .contact-note strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* ---------- full feature sections ---------- */
+    .feature-section {
+      margin-bottom: 3rem;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+
+    .feature-card {
+      background: #11151f;
+      border: 1px solid #232b3a;
+      border-radius: 16px;
+      padding: 1.2rem 1.3rem;
+      transition: border-color 0.2s;
+    }
+
+    .feature-card:hover {
+      border-color: #3d4a62;
+    }
+
+    .feature-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feature-card h3 .tag {
+      background: #1e2a3a;
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 0.15rem 0.7rem;
+      border-radius: 30px;
+      color: #ff2d6f;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      border: 1px solid #2f3e58;
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      color: #b0bcd4;
+      margin-bottom: 0.4rem;
+    }
+
+    .feature-card ul {
+      list-style: none;
+      margin-top: 0.5rem;
+    }
+
+    .feature-card ul li {
+      font-size: 0.85rem;
+      color: #9aa5c0;
+      padding: 0.2rem 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .feature-card ul li::before {
+      content: "▹";
+      color: #ff2d6f;
+      font-weight: 700;
+    }
+
+    /* ---------- layer table (compact) ---------- */
+    .layer-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #11151f;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #232b3a;
+      font-size: 0.85rem;
+    }
+
+    .layer-table th,
+    .layer-table td {
+      padding: 0.7rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid #1e2535;
+    }
+
+    .layer-table th {
+      background: #0f131f;
+      font-weight: 600;
+      color: #c0c8e0;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .layer-table td {
+      color: #b0bcd4;
+    }
+
+    .layer-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .layer-table .type-name {
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .layer-table .type-badge {
+      display: inline-block;
+      background: #1e2a3a;
+      padding: 0.1rem 0.6rem;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      color: #ff2d6f;
+      border: 1px solid #2f3e58;
+      margin-left: 6px;
+    }
+
+    /* ---------- animation chips ---------- */
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.6rem;
+    }
+
+    .chip {
+      background: #1a212f;
+      border: 1px solid #2a3347;
+      border-radius: 40px;
+      padding: 0.3rem 0.9rem;
+      font-size: 0.78rem;
+      color: #c0c8e0;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .chip.accent {
+      border-color: #ff2d6f;
+      color: #ff8aa8;
+    }
+
+    /* ---------- footer ---------- */
+    .footer-note {
+      text-align: center;
+      color: #5a6480;
+      font-size: 0.85rem;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #1f2535;
+    }
+
+    /* ---------- responsive ---------- */
+    @media (max-width: 900px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .vertical-grid {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .pricing-contact {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .contact-block {
+        align-items: flex-start;
+        width: 100%;
+      }
+
+      .whatsapp-btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .logo-text {
+        font-size: 1.6rem;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .price-block h2 {
+        font-size: 2.2rem;
+      }
+
+      .brand-bar {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ========== BRAND BAR ========== -->
+    <div class="brand-bar">
+      <div class="logo">
+        <div class="logo-icon">M</div>
+        <span class="logo-text">Motion Studio</span>
+      </div>
+      <div class="badge">JSON → video · zero code · 30 fps</div>
+    </div>
+
+    <!-- ========== HERO ========== -->
+    <div class="hero">
+      <h1>Turn JSON into<br>pro‑level motion graphics</h1>
+      <div class="subhead">
+        Describe a video in plain English — the AI director writes structured JSON, the renderer produces the MP4.
+      </div>
+      <div class="tagline">16 layer types · 24 animations · 20+ transitions · built‑in asset library · custom fonts & audio</div>
+    </div>
+
+    <!-- ========== HORIZONTAL PROMO VIDEO ========== -->
+    <div class="featured-video">
+      <div class="video-wrapper">
+        <iframe 
+          src="https://www.youtube.com/embed/dQw4w9WgXcQ?si=YourDemoCodeHere" 
+          title="Motion Studio horizontal promo demo"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div class="video-caption">
+        <span>🎬 Full‑length promo · horizontal (16:9)</span>
+        <span style="color:#ff2d6f;">▶ 0:45</span>
+      </div>
+    </div>
+
+    <!-- ========== VERTICAL DEMOS ========== -->
+    <div class="section-title">
+      <span class="accent"></span> Vertical reels · story format
+    </div>
+
+    <div class="vertical-grid">
+      <!-- demo 1 -->
+      <div class="vertical-card">
+        <div class="vertical-wrapper">
+          <iframe 
+            src="https://www.youtube.com/embed/9bZkp7q19f0?si=DemoReel1" 
+            title="Motion Studio vertical demo 1 – data slide"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="vertical-caption">📊 Data slide · counters + chart + ring progress</div>
+      </div>
+
+      <!-- demo 2 -->
+      <div class="vertical-card">
+        <div class="vertical-wrapper">
+          <iframe 
+            src="https://www.youtube.com/embed/kJQP7kiw5Fk?si=DemoReel2" 
+            title="Motion Studio vertical demo 2 – product launch"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="vertical-caption">🚀 Launch teaser · glitch transition + glow + keyframes</div>
+      </div>
+
+      <!-- demo 3 -->
+      <div class="vertical-card">
+        <div class="vertical-wrapper">
+          <iframe 
+            src="https://www.youtube.com/embed/JGwWNGJdvx8?si=DemoReel3" 
+            title="Motion Studio vertical demo 3 – brand story"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="vertical-caption">✨ Brand story · text on path + karaoke captions + draw lines</div>
+      </div>
+    </div>
+
+    <!-- ========== PRICING + CONTACT ========== -->
+    <div class="pricing-contact">
+      <div class="price-block">
+        <h2>Rs. 1,999/-</h2>
+        <div class="sub">one‑time payment · lifetime access</div>
+        <div class="one-time">no subscription · no hidden fees</div>
+      </div>
+      <div class="contact-block">
+        <a href="https://wa.me/917504704502?text=Hi!%20I%20want%20to%20buy%20Motion%20Studio%20for%20Rs.%201999" 
+           class="whatsapp-btn" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          WhatsApp us
+        </a>
+        <div class="contact-note">
+          📞 <strong>+91 75047 04502</strong> · tap to chat
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== FULL FEATURE BREAKDOWN ========== -->
+
+    <!-- SECTION: project-level -->
+    <div class="feature-section">
+      <div class="section-title"><span class="accent"></span> Project‑level configuration</div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h3>Canvas &amp; frame rate</h3>
+          <ul>
+            <li>Default 1080 × 1920 (vertical / reel)</li>
+            <li>Square 1080 × 1080 or wide 1920 × 1080</li>
+            <li>Both dimensions must be even (yuv420p)</li>
+            <li>fps 1–120, default 30</li>
+          </ul>
+        </div>
+        <div class="feature-card">
+          <h3>Background</h3>
+          <ul>
+            <li>Hex colour string</li>
+            <li>Linear gradient: <code>{ type:"linear", colors:[...], angle }</code></li>
+            <li>Radial gradient: <code>{ type:"radial", colors:[...] }</code></li>
+            <li>Per‑slide override supported</li>
+          </ul>
+        </div>
+        <div class="feature-card">
+          <h3>Audio bed</h3>
+          <ul>
+            <li>One object or an array of tracks</li>
+            <li>src · volume · start · duration</li>
+            <li>fadeIn · fadeOut · trimStart</li>
+            <li>loop — repeats short beds to fill video</li>
+          </ul>
+        </div>
+        <div class="feature-card">
+          <h3>Custom fonts</h3>
+          <ul>
+            <li>Project‑level <code>fonts</code> array</li>
+            <li>Local path or <code>https://</code> URL</li>
+            <li>Remote fonts cached in <code>./fonts/</code> forever</li>
+            <li>Reference by <code>family</code> in text layers</li>
+          </ul>
+        </div>
+        <div class="feature-card">
+          <h3>Slides &amp; timing</h3>
+          <ul>
+            <li>Duration = sum of slide durations minus transition overlaps</li>
+            <li>1–3 slides for short clips, 3–6 for 15–30 s</li>
+            <li>Each slide 3–8 s</li>
+            <li>All times in seconds</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION: all layer types -->
+    <div class="feature-section">
+      <div class="section-title"><span class="accent"></span> 16 layer types — complete reference</div>
+      <table class="layer-table">
+        <thead>
+          <tr><th>Layer type</th><th>Key fields &amp; capabilities</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="type-name">text</span></td>
+            <td>Plain string or rich runs (mixed styling). <code>\n</code> breaks, wrap width, lineHeight. fontFamily, fontWeight (400/500/700), fontSize, colour, gradient fill, stroke+strokeWidth, letterSpacing, textTransform, align, italic. Box behind text (padding, radius, stroke). Per‑char/word/line animation via <code>by</code> + <code>stagger</code>. Text‑on‑path: arc, bezier, points, wave, SVG <code>d</code> (no arcs), with pathAlign, pathOffset, pathSpeed, pathLoop, pathSide, pathReverse.</td>
+          </tr>
+          <tr>
+            <td><span class="type-name">counter</span><span class="type-badge">animated number</span></td>
+            <td><code>to</code> (required), <code>from</code>, countDuration (1.5 s), countDelay, easing, decimals, prefix, suffix, locale (en‑IN etc.), thousands. Same styling as text. Box auto‑widths to widest value.</td>
+          </tr>
+          <tr>
+            <td><span class="type-name">captions</span><span class="type-badge">subtitles</span></td>
+            <td><code>cues</code> array or <code>srt</code> string. Cue times in seconds from layer start. highlightColor for karaoke progressive colouring. cueFade (default 0.12 s). All text styling fields. Width default 88% of canvas.</td>
+          </tr>
+          <tr>
+            <td><span class="type-name">image / icon</span></td>
+            <td>src (library, local, or verified URL). width, height (one preserves aspect), fit (contain/cover/fill), radius (circle crop). <code>color</code> recolours currentColor in SVGs.</td>
+          </tr>
+          <tr>
+            <td><span class="type-name">shape</span></td>
+            <td>shape: rect (default) or ellipse. width, height, radius. fill (hex or gradient), stroke, strokeWidth.</td>
+          </tr>
+          <tr>
+            <td><span class="type-name">polygon / star</span></td>
+            <td>polygon: sides (3–∞). star: points, innerRatio (0–1). Both: width, height, angle (start angle, default −90 = point up), fill, stroke, strokeWidth, join (round/miter/bevel).</td>
+          </tr>
+          <tr>
+            <td><span class="type-name">line / arrow</span></td>
+            <td>Absolute canvas coords x,y → x2,y2 (anchor ignored). stroke, strokeWidth, cap, dash array, curve (bends into arc). arrow adds headSize, headBoth. Pair with <code>in: draw</code>.</td>
+          </tr>
+          <tr>
+            <td><span class="type-name">progress</span><span class="type-badge">bar or ring</span></td>
+            <td>style: bar (600×24 default) or ring (200×200). value 0..1, from, fillDuration, fillDelay, easing. fill, track, radius, thickness, cap. showValue prints percentage + font fields.</td>
+          </tr>
+          <tr>
+            <td><span class="type-name">chart</span></td>
+            <td>chart: bar · line · pie · donut. data: [{ label, value, color? }]. colors palette, max, showValues, prefix/suffix/decimals/locale, font/colour. Bar: barWidth, radius. Line: lineColor, lineWidth, area. Pie/donut: hole, gap, gapColor, percent, centerText, centerColor, centerSize. grow: { delay, duration, easing } or false.</td>
+          </tr>
+          <tr>
+            <td><span class="type-name">group</span></td>
+            <td>Container: children positioned relative to group top‑left. layers (required), width/height (default = children extent), clip (+ radius), fill background. Child <code>start</code> relative to group start. Deep nesting discouraged.</td>
+          </tr>
+          <tr>
+            <td><span class="type-name">video / gif</span></td>
+            <td>src required. width, height, fit, radius, alpha (keep alpha for gif/webm), trimStart, speed, loop boolean (media loop — distinct from motion loops).</td>
+          </tr>
+          <tr>
+            <td><span class="type-name">audio</span><span class="type-badge">layer</span></td>
+            <td>Draws nothing; mixes sound at right moment. src, start, duration, volume, fadeIn, fadeOut, trimStart, loop.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SECTION: common layer fields -->
+    <div class="feature-section">
+      <div class="section-title"><span class="accent"></span> Common layer fields (all types)</div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h3>Position &amp; anchor</h3>
+          <ul>
+            <li>x, y — anchor point (default 0,0)</li>
+            <li>anchor — full combos only: top-left, center, top-center, top-right, middle-left, middle-right, bottom-left, bottom-center, bottom-right</li>
+            <li>Single words like left/bottom map to top-left/bottom-left — beware</li>
+          </ul>
+        </div>
+        <div class="feature-card">
+          <h3>Timing &amp; visibility</h3>
+          <ul>
+            <li>start, duration (delay inside slide, visible seconds)</li>
+            <li>rotation, scale, opacity</li>
+            <li>flipX, flipY</li>
+            <li>visible (false hides without deleting)</li>
+          </ul>
+        </div>
+        <div class="feature-card">
+          <h3>Look &amp; compositing</h3>
+          <ul>
+            <li>blend — canvas globalCompositeOperation (screen, multiply, lighter…)</li>
+            <li>shadow — { color, blur, x, y }</li>
+            <li>effects — static filters, glow, tint</li>
+          </ul>
+        </div>
+        <div class="feature-card">
+          <h3>Motion hooks</h3>
+          <ul>
+            <li>in / out — intro/outro animation</li>
+            <li>loop — continuous motion (object or array)</li>
+            <li>keyframes — free‑form motion tracks</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION: animations -->
+    <div class="feature-section">
+      <div class="section-title"><span class="accent"></span> Animation system</div>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h3>Intro / outro — 24 types</h3>
+          <div class="chip-grid">
+            <span class="chip">fade</span><span class="chip">scale</span><span class="chip">pop</span><span class="chip">elastic</span>
+            <span class="chip">zoom-out</span><span class="chip">rotate</span><span class="chip">spin-in</span><span class="chip">typewriter</span>
+            <span class="chip">slide-from-left</span><span class="chip">slide-from-right</span><span class="chip">slide-from-top</span><span class="chip">slide-from-bottom</span>
+            <span class="chip">wipe-right</span><span class="chip">wipe-left</span><span class="chip">wipe-down</span><span class="chip">wipe-up</span>
+            <span class="chip">iris</span><span class="chip">blur</span><span class="chip">bounce</span><span class="chip">flip-x</span>
+            <span class="chip">flip-y</span><span class="chip">skew</span><span class="chip">glitch</span><span class="chip">draw</span>
+          </div>
+          <ul>
+            <li>Defaults: 0.6 s in / 0.5 s out</li>
+            <li>easeOutCubic in / easeInCubic out (pop → easeOutBack, elastic → easeOutElastic, bounce → easeOutBounce)</li>
+            <li>Per‑unit text: by char/word/line + stagger (0.05 in / 0.03 out)</li>
+          </ul>
+        </div>
+
+        <div class="feature-card">
+          <h3>Continuous loops — 14 types</h3>
+          <div class="chip-grid">
+            <span class="chip">pulse</span><span class="chip">float</span><span class="chip">spin</span><span class="chip">sway</span>
+            <span class="chip">blink</span><span class="chip">bounce</span><span class="chip">wobble</span><span class="chip">shake</span>
+            <span class="chip">orbit</span><span class="chip">glow</span><span class="chip">shimmer</span><span class="chip">hue</span>
+            <span class="chip">flicker</span>
+          </div>
+          <ul>
+            <li>Each has speed (cycles/sec) + type‑specific amount/color/axis</li>
+            <li>Stack up to 2 loops per layer (recommended)</li>
+            <li>Array stacks several loops on one layer</li>
+          </ul>
+        </div>
+
+        <div class="feature-card">
+          <h3>Static effects (per layer)</h3>
+          <ul>
+            <li>Filters: blur, brightness, contrast, grayscale, sepia, saturate, invert, hueRotate</li>
+            <li>glow: { color, blur, strength } — soft halo</li>
+            <li>tint: { color, amount } — recolours opaque pixels only</li>
+            <li>shadow is separate (§ common fields)</li>
+          </ul>
+        </div>
+
+        <div class="feature-card">
+          <h3>Keyframes (free‑form motion)</h3>
+          <ul>
+            <li>Array of { t, x, y, scale, rotation, opacity, easing }</li>
+            <li>t = seconds from layer start</li>
+            <li>Each property is its own track; holds first/last value</li>
+            <li>easing shapes the segment starting at that key (default easeInOutQuad)</li>
+            <li>Keyframe values replace static x/y/scale/rotation/opacity; in/out/loop still layer on top</li>
+          </ul>
+        </div>
+
+        <div class="feature-card">
+          <h3>Easings — 28 options</h3>
+          <div class="chip-grid">
+            <span class="chip">linear</span><span class="chip">easeInQuad</span><span class="chip">easeOutQuad</span><span class="chip">easeInOutQuad</span>
+            <span class="chip">easeInCubic</span><span class="chip">easeOutCubic</span><span class="chip">easeInOutCubic</span>
+            <span class="chip">easeInQuart</span><span class="chip">easeOutQuart</span><span class="chip">easeInOutQuart</span>
+            <span class="chip">easeInSine</span><span class="chip">easeOutSine</span><span class="chip">easeInOutSine</span>
+            <span class="chip">easeInExpo</span><span class="chip">easeOutExpo</span><span class="chip">easeInOutExpo</span>
+            <span class="chip">easeInBack</span><span class="chip">easeOutBack</span><span class="chip">easeInOutBack</span>
+            <span class="chip">easeInElastic</span><span class="chip">easeOutElastic</span><span class="chip">easeInOutElastic</span>
+            <span class="chip">easeInBounce</span><span class="chip">easeOutBounce</span><span class="chip">easeInOutBounce</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION: transitions -->
+    <div class="feature-section">
+      <div class="section-title"><span class="accent"></span> Slide transitions — 20+ types</div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h3>Basic &amp; push</h3>
+          <div class="chip-grid">
+            <span class="chip">none</span><span class="chip">fade</span>
+            <span class="chip">slide-left</span><span class="chip">slide-right</span><span class="chip">slide-up</span><span class="chip">slide-down</span>
+          </div>
+          <ul><li>slide-* pushes both slides in the same direction</li></ul>
+        </div>
+        <div class="feature-card">
+          <h3>Overlay &amp; reveal</h3>
+          <div class="chip-grid">
+            <span class="chip">cover-left</span><span class="chip">cover-right</span><span class="chip">cover-up</span><span class="chip">cover-down</span>
+            <span class="chip">uncover-left</span><span class="chip">uncover-right</span><span class="chip">uncover-up</span><span class="chip">uncover-down</span>
+          </div>
+          <ul><li>cover — new slides over old; uncover — old slides away</li></ul>
+        </div>
+        <div class="feature-card">
+          <h3>Wipe &amp; circular</h3>
+          <div class="chip-grid">
+            <span class="chip">wipe-left</span><span class="chip">wipe-right</span><span class="chip">wipe-up</span><span class="chip">wipe-down</span>
+            <span class="chip">circle-open</span><span class="chip">circle-close</span>
+          </div>
+          <ul><li>Hard‑edged wipe; circle‑open grows new from centre, circle‑close shrinks old</li></ul>
+        </div>
+        <div class="feature-card">
+          <h3>Zoom &amp; stylised</h3>
+          <div class="chip-grid">
+            <span class="chip">zoom-in</span><span class="chip">zoom-out</span><span class="chip">cross-zoom</span>
+            <span class="chip">blur</span><span class="chip">flash</span>
+            <span class="chip">split-h</span><span class="chip">split-v</span>
+            <span class="chip">spin</span><span class="chip">glitch</span><span class="chip">pixelate</span><span class="chip">blinds</span>
+          </div>
+          <ul>
+            <li>Options: duration (default 0.5), easing, plus type extras (amount, color, angle, size, count)</li>
+            <li>glitch/pixelate for tech; circle‑open/cross‑zoom for reveals; fade/slide-* for calm content</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION: asset library -->
+    <div class="feature-section">
+      <div class="section-title"><span class="accent"></span> Built‑in asset library (<code>lib:</code> paths)</div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h3>Backgrounds <span class="tag">15 SVGs</span></h3>
+          <p>1080 × 1920 SVGs — use as full‑canvas image with fit: cover</p>
+          <div class="chip-grid">
+            <span class="chip">aurora</span><span class="chip">sunset</span><span class="chip">ocean</span><span class="chip">midnight</span>
+            <span class="chip">mint</span><span class="chip">paper</span><span class="chip">ink</span><span class="chip">ember</span>
+            <span class="chip">grid-dark</span><span class="chip">dots-light</span><span class="chip">royal</span><span class="chip">forest</span>
+            <span class="chip">spotlight</span><span class="chip">candy</span><span class="chip">slate-split</span>
+          </div>
+          <p style="margin-top:0.5rem;font-size:0.8rem;"><code>lib:backgrounds/*.svg</code></p>
+        </div>
+        <div class="feature-card">
+          <h3>Icons <span class="tag">~70 line SVGs</span></h3>
+          <p>24 × 24 line SVGs — recolor with <code>color</code></p>
+          <div class="chip-grid">
+            <span class="chip">check</span><span class="chip">x</span><span class="chip">plus</span><span class="chip">minus</span>
+            <span class="chip">arrow-*</span><span class="chip">chevron-right</span><span class="chip">alert-*</span><span class="chip">info</span>
+            <span class="chip">help</span><span class="chip">star</span><span class="chip">heart</span><span class="chip">bolt</span>
+            <span class="chip">shield</span><span class="chip">lock</span><span class="chip">unlock</span><span class="chip">clock</span>
+            <span class="chip">calendar</span><span class="chip">mail</span><span class="chip">smartphone</span><span class="chip">pin</span>
+            <span class="chip">home</span><span class="chip">user</span><span class="chip">users</span><span class="chip">search</span>
+            <span class="chip">bell</span><span class="chip">cart</span><span class="chip">tag</span><span class="chip">gift</span>
+            <span class="chip">percent</span><span class="chip">play</span><span class="chip">pause</span><span class="chip">camera</span>
+            <span class="chip">image</span><span class="chip">music</span><span class="chip">globe</span><span class="chip">link</span>
+            <span class="chip">download</span><span class="chip">upload</span><span class="chip">share</span><span class="chip">thumbs-up</span>
+            <span class="chip">trophy</span><span class="chip">rocket</span><span class="chip">flame</span><span class="chip">sparkle</span>
+            <span class="chip">lightbulb</span><span class="chip">bar-chart</span><span class="chip">trending-up</span><span class="chip">credit-card</span>
+            <span class="chip">cloud</span><span class="chip">sun</span><span class="chip">moon</span><span class="chip">wifi</span>
+            <span class="chip">monitor</span><span class="chip">laptop</span><span class="chip">cpu</span><span class="chip">server</span>
+            <span class="chip">refresh</span><span class="chip">trash</span><span class="chip">eye</span><span class="chip">package</span>
+            <span class="chip">truck</span>
+          </div>
+          <p style="margin-top:0.5rem;font-size:0.8rem;"><code>lib:icons/*.svg</code></p>
+        </div>
+        <div class="feature-card">
+          <h3>Shapes <span class="tag">~30 SVGs</span></h3>
+          <p>SVGs — recolor with <code>color</code></p>
+          <div class="chip-grid">
+            <span class="chip">circle</span><span class="chip">ring</span><span class="chip">rounded-square</span><span class="chip">pill</span>
+            <span class="chip">triangle</span><span class="chip">hexagon</span><span class="chip">star-5</span><span class="chip">burst</span>
+            <span class="chip">burst-spiky</span><span class="chip">blob-1/2/3</span><span class="chip">squiggle</span><span class="chip">wave</span>
+            <span class="chip">underline</span><span class="chip">dots-grid</span><span class="chip">plus-grid</span><span class="chip">diagonal-lines</span>
+            <span class="chip">corner-brackets</span><span class="chip">speech-bubble</span><span class="chip">arrow-curve</span><span class="chip">ribbon</span>
+            <span class="chip">cross-sparkle</span><span class="chip">cloud-shape</span>
+          </div>
+          <p style="margin-top:0.5rem;font-size:0.8rem;"><code>lib:shapes/*.svg</code></p>
+        </div>
+        <div class="feature-card">
+          <h3>Music beds <span class="tag">5 MP3s</span></h3>
+          <p>~30 s beds — use as project.audio.src</p>
+          <div class="chip-grid">
+            <span class="chip">soft-pad</span><span class="chip">night-drift</span><span class="chip">bright-arp</span>
+            <span class="chip">pulse-beat</span><span class="chip">warm-keys</span>
+          </div>
+          <p style="margin-top:0.5rem;font-size:0.8rem;"><code>lib:music/*.mp3</code></p>
+        </div>
+        <div class="feature-card">
+          <h3>Known‑good external assets</h3>
+          <ul>
+            <li>Linux Tux PNG (Wikimedia, 500px width) — verbatim URL</li>
+            <li>India flag PNG — <code>flagcdn.com/w1280/in.png</code></li>
+            <li>Other flags — <code>flagcdn.com/w1280/{code}.png</code> (must be tested first)</li>
+            <li>Anton font TTF — verbatim Google Fonts GitHub URL</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION: external URL rules -->
+    <div class="feature-section">
+      <div class="section-title"><span class="accent"></span> External URL &amp; asset rules</div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h3>Allowed sources</h3>
+          <ul>
+            <li>Library path (<code>lib:</code>)</li>
+            <li>Known‑good table (§6.1)</li>
+            <li>User‑pasted URL verbatim</li>
+            <li>URL that passed verification protocol this session</li>
+          </ul>
+        </div>
+        <div class="feature-card">
+          <h3>Verification protocol</h3>
+          <ul>
+            <li>GET/HEAD → require HTTP 200 (after redirects)</li>
+            <li>Matching media Content‑Type</li>
+            <li>Body not HTML</li>
+            <li>On failure: try safe variants once, then discard → fallback to lib: or shape‑built art</li>
+          </ul>
+        </div>
+        <div class="feature-card">
+          <h3>No network tool?</h3>
+          <ul>
+            <li>Only §6.1 or user‑pasted URLs</li>
+            <li>Build everything else from shapes/text</li>
+            <li>Never invent, shorten, resize, or "fix" a URL</li>
+            <li>Output tested URLs verbatim</li>
+            <li>Never output a failing URL</li>
+          </ul>
+        </div>
+        <div class="feature-card">
+          <h3>Wikimedia caveat</h3>
+          <ul>
+            <li>Only fixed thumbnail widths work (e.g. 500px)</li>
+            <li>Arbitrary widths return HTTP 400</li>
+            <li>Always test before use</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION: generative defaults & limitations -->
+    <div class="feature-section">
+      <div class="section-title"><span class="accent"></span> Generative behaviour &amp; defaults</div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h3>Output contract</h3>
+          <ul>
+            <li>One pretty‑printed JSON object in one ```json fence — nothing else</li>
+            <li>Valid JSON (double quotes, no trailing commas/comments)</li>
+            <li>Complete project even when info is missing</li>
+          </ul>
+        </div>
+        <div class="feature-card">
+          <h3>Missing‑info defaults</h3>
+          <ul>
+            <li>Canvas 1080×1920; duration 10–20 s</li>
+            <li>Poppins (or Anton for bold headings)</li>
+            <li>Include one <code>lib:music/</code> track unless silence requested</li>
+            <li>Vary transitions; use uploaded filenames as src only if provided</li>
+          </ul>
+        </div>
+        <div class="feature-card">
+          <h3>Motion variety &amp; discipline</h3>
+          <ul>
+            <li>Every visible layer gets start + in, staggered 0.15–0.4 s</li>
+            <li>Don't reuse one in type or one transition everywhere</li>
+            <li>Per‑char/word headlines, pop/elastic icons, draw lines, grow charts, counters for stats</li>
+            <li>One glow/shimmer/hue accent per slide; max two loops per layer</li>
+          </ul>
+        </div>
+        <div class="feature-card">
+          <h3>Readability &amp; safety</h3>
+          <ul>
+            <li>fontSize ≥ 40 on 1080‑wide canvas (captions ≥ 44)</li>
+            <li>Contrast against background; everything inside canvas</li>
+            <li>Validator‑error handling: reply with complete corrected JSON, not a patch</li>
+          </ul>
+        </div>
+        <div class="feature-card">
+          <h3>Not supported</h3>
+          <ul>
+            <li>QR codes, Lottie animations</li>
+            <li>Emoji glyphs in text</li>
+            <li>3D</li>
+            <li>SVG <code>A</code> arcs in <code>path.d</code></li>
+            <li>Per‑layer masks other than <code>group.clip</code></li>
+            <li>Unknown fields ignored + reported as warnings</li>
+            <li>Numeric fields accept numbers only (no "50%" or "center")</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION: pre-flight checklist -->
+    <div class="feature-section">
+      <div class="section-title"><span class="accent"></span> Pre‑flight checklist (silent validation)</div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h3>Validated before every render</h3>
+          <ul>
+            <li>Valid pretty‑printed JSON, one fence, nothing else</li>
+            <li>Even canvas dimensions; fps 1–120</li>
+            <li>Required fields present per layer type</li>
+            <li>Every <code>lib:</code> path exists in the library</li>
+            <li>Every external URL in known‑good table, user‑pasted, or verified</li>
+            <li>Every visible layer has start + in, staggered</li>
+            <li>Anchors are full combos; all type names from spec</li>
+            <li>Slide durations 3–8 s with transition overlap accounted for</li>
+            <li>No undocumented fields</li>
+          </ul>
+        </div>
+        <div class="feature-card">
+          <h3>Worked examples included in spec</h3>
+          <ul>
+            <li>Short vertical promo (neon "Welcome" on aurora)</li>
+            <li>Real images + custom font (Tux + Indian flag + Anton)</li>
+            <li>Failing‑URL fallback pattern</li>
+            <li>Typography/effects/transitions showcase</li>
+            <li>Data slide (counter in ₹ with en‑IN, bar chart, ring progress, karaoke captions)</li>
+            <li>Full 6‑slide generated video JSON (OpenLX promo)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <div class="footer-note">
+      Motion Studio · JSON video engine · one‑time purchase Rs. 1999 · no download button, just results. · WhatsApp +91 75047 04502
+    </div>
+  </div>
+</body>
+</html>
