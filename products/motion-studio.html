@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Motion Studio · JSON video engine · full feature promo</title>
+  <meta name="description" content="Motion Studio turns JSON into MP4 motion graphics on your own PC. One-time payment, no subscription.">
+  <title>Motion Studio · JSON video engine</title>
   <style>
     * {
       margin: 0;
@@ -448,6 +449,74 @@
       color: #ff8aa8;
     }
 
+    code {
+      background: #1a212f;
+      padding: 0.05rem 0.4rem;
+      border-radius: 6px;
+      font-size: 0.85em;
+      color: #c0c8e0;
+    }
+
+    .slot {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+      color: #6b7a9e;
+      font-size: 0.95rem;
+      background: radial-gradient(circle at 50% 40%, #1b2236, #0b0d14);
+    }
+
+    .slot iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      counter-reset: step;
+    }
+
+    .step {
+      background: #11151f;
+      border: 1px solid #232b3a;
+      border-radius: 16px;
+      padding: 1.2rem 1.3rem;
+      counter-increment: step;
+    }
+
+    .step::before {
+      content: counter(step);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff2d6f, #fbbf24);
+      color: #0b0d14;
+      font-weight: 800;
+      margin-bottom: 0.6rem;
+    }
+
+    .step h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .step p {
+      font-size: 0.9rem;
+      color: #9aa5c0;
+    }
+
     /* ---------- footer ---------- */
     .footer-note {
       text-align: center;
@@ -518,31 +587,26 @@
         <div class="logo-icon">M</div>
         <span class="logo-text">Motion Studio</span>
       </div>
-      <div class="badge">JSON → video · zero code · 30 fps</div>
+      <div class="badge">Paste JSON · render MP4 · 100% on your PC</div>
     </div>
 
     <!-- ========== HERO ========== -->
     <div class="hero">
       <h1>Turn JSON into<br>pro‑level motion graphics</h1>
       <div class="subhead">
-        Describe a video in plain English — the AI director writes structured JSON, the renderer produces the MP4.
+        Describe your video to any AI chatbot, paste the JSON it writes into Motion Studio, and render a finished MP4 on your own computer.
       </div>
-      <div class="tagline">16 layer types · 24 animations · 20+ transitions · built‑in asset library · custom fonts & audio</div>
+      <div class="tagline">16 layer types · 24 intro/outro animations · 30 transitions · built-in asset library · custom fonts &amp; audio</div>
     </div>
 
     <!-- ========== HORIZONTAL PROMO VIDEO ========== -->
     <div class="featured-video">
       <div class="video-wrapper">
-        <iframe 
-          src="https://www.youtube.com/embed/dQw4w9WgXcQ?si=YourDemoCodeHere" 
-          title="Motion Studio horizontal promo demo"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen>
-        </iframe>
+        <div class="slot" data-video="main" data-title="Motion Studio promo"></div>
       </div>
       <div class="video-caption">
-        <span>🎬 Full‑length promo · horizontal (16:9)</span>
-        <span style="color:#ff2d6f;">▶ 0:45</span>
+        <span>🎬 Full promo video</span>
+        <span style="color:#ff2d6f;">▶ Watch</span>
       </div>
     </div>
 
@@ -555,12 +619,7 @@
       <!-- demo 1 -->
       <div class="vertical-card">
         <div class="vertical-wrapper">
-          <iframe 
-            src="https://www.youtube.com/embed/9bZkp7q19f0?si=DemoReel1" 
-            title="Motion Studio vertical demo 1 – data slide"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
+          <div class="slot" data-video="reel1" data-title="Motion Studio demo 1 - data slide"></div>
         </div>
         <div class="vertical-caption">📊 Data slide · counters + chart + ring progress</div>
       </div>
@@ -568,12 +627,7 @@
       <!-- demo 2 -->
       <div class="vertical-card">
         <div class="vertical-wrapper">
-          <iframe 
-            src="https://www.youtube.com/embed/kJQP7kiw5Fk?si=DemoReel2" 
-            title="Motion Studio vertical demo 2 – product launch"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
+          <div class="slot" data-video="reel2" data-title="Motion Studio demo 2 - product launch"></div>
         </div>
         <div class="vertical-caption">🚀 Launch teaser · glitch transition + glow + keyframes</div>
       </div>
@@ -581,12 +635,7 @@
       <!-- demo 3 -->
       <div class="vertical-card">
         <div class="vertical-wrapper">
-          <iframe 
-            src="https://www.youtube.com/embed/JGwWNGJdvx8?si=DemoReel3" 
-            title="Motion Studio vertical demo 3 – brand story"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen>
-          </iframe>
+          <div class="slot" data-video="reel3" data-title="Motion Studio demo 3 - brand story"></div>
         </div>
         <div class="vertical-caption">✨ Brand story · text on path + karaoke captions + draw lines</div>
       </div>
@@ -790,7 +839,7 @@
         </div>
 
         <div class="feature-card">
-          <h3>Continuous loops — 14 types</h3>
+          <h3>Continuous loops — 13 types</h3>
           <div class="chip-grid">
             <span class="chip">pulse</span><span class="chip">float</span><span class="chip">spin</span><span class="chip">sway</span>
             <span class="chip">blink</span><span class="chip">bounce</span><span class="chip">wobble</span><span class="chip">shake</span>
@@ -799,8 +848,7 @@
           </div>
           <ul>
             <li>Each has speed (cycles/sec) + type‑specific amount/color/axis</li>
-            <li>Stack up to 2 loops per layer (recommended)</li>
-            <li>Array stacks several loops on one layer</li>
+            <li>Stack several loops on one layer with an array (two looks best)</li>
           </ul>
         </div>
 
@@ -810,7 +858,7 @@
             <li>Filters: blur, brightness, contrast, grayscale, sepia, saturate, invert, hueRotate</li>
             <li>glow: { color, blur, strength } — soft halo</li>
             <li>tint: { color, amount } — recolours opaque pixels only</li>
-            <li>shadow is separate (§ common fields)</li>
+            <li>shadow is separate (see Common layer fields)</li>
           </ul>
         </div>
 
@@ -826,7 +874,7 @@
         </div>
 
         <div class="feature-card">
-          <h3>Easings — 28 options</h3>
+          <h3>Easings — 25 options</h3>
           <div class="chip-grid">
             <span class="chip">linear</span><span class="chip">easeInQuad</span><span class="chip">easeOutQuad</span><span class="chip">easeInOutQuad</span>
             <span class="chip">easeInCubic</span><span class="chip">easeOutCubic</span><span class="chip">easeInOutCubic</span>
@@ -843,7 +891,7 @@
 
     <!-- SECTION: transitions -->
     <div class="feature-section">
-      <div class="section-title"><span class="accent"></span> Slide transitions — 20+ types</div>
+      <div class="section-title"><span class="accent"></span> Slide transitions — 30 types</div>
       <div class="feature-grid">
         <div class="feature-card">
           <h3>Basic &amp; push</h3>
@@ -901,7 +949,7 @@
           <p style="margin-top:0.5rem;font-size:0.8rem;"><code>lib:backgrounds/*.svg</code></p>
         </div>
         <div class="feature-card">
-          <h3>Icons <span class="tag">~70 line SVGs</span></h3>
+          <h3>Icons <span class="tag">66 line SVGs</span></h3>
           <p>24 × 24 line SVGs — recolor with <code>color</code></p>
           <div class="chip-grid">
             <span class="chip">check</span><span class="chip">x</span><span class="chip">plus</span><span class="chip">minus</span>
@@ -924,7 +972,7 @@
           <p style="margin-top:0.5rem;font-size:0.8rem;"><code>lib:icons/*.svg</code></p>
         </div>
         <div class="feature-card">
-          <h3>Shapes <span class="tag">~30 SVGs</span></h3>
+          <h3>Shapes <span class="tag">24 SVGs</span></h3>
           <p>SVGs — recolor with <code>color</code></p>
           <div class="chip-grid">
             <span class="chip">circle</span><span class="chip">ring</span><span class="chip">rounded-square</span><span class="chip">pill</span>
@@ -938,148 +986,53 @@
         </div>
         <div class="feature-card">
           <h3>Music beds <span class="tag">5 MP3s</span></h3>
-          <p>~30 s beds — use as project.audio.src</p>
+          <p>About 30 s beds that loop to fill your video</p>
           <div class="chip-grid">
             <span class="chip">soft-pad</span><span class="chip">night-drift</span><span class="chip">bright-arp</span>
             <span class="chip">pulse-beat</span><span class="chip">warm-keys</span>
           </div>
           <p style="margin-top:0.5rem;font-size:0.8rem;"><code>lib:music/*.mp3</code></p>
         </div>
-        <div class="feature-card">
-          <h3>Known‑good external assets</h3>
-          <ul>
-            <li>Linux Tux PNG (Wikimedia, 500px width) — verbatim URL</li>
-            <li>India flag PNG — <code>flagcdn.com/w1280/in.png</code></li>
-            <li>Other flags — <code>flagcdn.com/w1280/{code}.png</code> (must be tested first)</li>
-            <li>Anton font TTF — verbatim Google Fonts GitHub URL</li>
-          </ul>
-        </div>
       </div>
     </div>
 
-    <!-- SECTION: external URL rules -->
+    <!-- SECTION: how it works -->
     <div class="feature-section">
-      <div class="section-title"><span class="accent"></span> External URL &amp; asset rules</div>
-      <div class="feature-grid">
-        <div class="feature-card">
-          <h3>Allowed sources</h3>
-          <ul>
-            <li>Library path (<code>lib:</code>)</li>
-            <li>Known‑good table (§6.1)</li>
-            <li>User‑pasted URL verbatim</li>
-            <li>URL that passed verification protocol this session</li>
-          </ul>
-        </div>
-        <div class="feature-card">
-          <h3>Verification protocol</h3>
-          <ul>
-            <li>GET/HEAD → require HTTP 200 (after redirects)</li>
-            <li>Matching media Content‑Type</li>
-            <li>Body not HTML</li>
-            <li>On failure: try safe variants once, then discard → fallback to lib: or shape‑built art</li>
-          </ul>
-        </div>
-        <div class="feature-card">
-          <h3>No network tool?</h3>
-          <ul>
-            <li>Only §6.1 or user‑pasted URLs</li>
-            <li>Build everything else from shapes/text</li>
-            <li>Never invent, shorten, resize, or "fix" a URL</li>
-            <li>Output tested URLs verbatim</li>
-            <li>Never output a failing URL</li>
-          </ul>
-        </div>
-        <div class="feature-card">
-          <h3>Wikimedia caveat</h3>
-          <ul>
-            <li>Only fixed thumbnail widths work (e.g. 500px)</li>
-            <li>Arbitrary widths return HTTP 400</li>
-            <li>Always test before use</li>
-          </ul>
-        </div>
+      <div class="section-title"><span class="accent"></span> How it works</div>
+      <div class="steps">
+        <div class="step"><h3>Copy the prompt</h3><p>Motion Studio includes a ready-made prompt (BotRules). One click copies it. Paste it into any AI chatbot.</p></div>
+        <div class="step"><h3>Describe your video</h3><p>Tell the chatbot what you want. It replies with a JSON project. Paste it into the studio, where it splits into editable blocks, one per slide.</p></div>
+        <div class="step"><h3>Press Render</h3><p>The project is checked first, then rendered on your PC to MP4, WebM, GIF or MOV. Any error can be pasted straight back to the chatbot to fix.</p></div>
       </div>
     </div>
 
-    <!-- SECTION: generative defaults & limitations -->
+    <!-- SECTION: requirements -->
     <div class="feature-section">
-      <div class="section-title"><span class="accent"></span> Generative behaviour &amp; defaults</div>
+      <div class="section-title"><span class="accent"></span> What you need</div>
       <div class="feature-grid">
         <div class="feature-card">
-          <h3>Output contract</h3>
+          <h3>On your computer</h3>
           <ul>
-            <li>One pretty‑printed JSON object in one ```json fence — nothing else</li>
-            <li>Valid JSON (double quotes, no trailing commas/comments)</li>
-            <li>Complete project even when info is missing</li>
+            <li>Windows PC with the one-click <code>launch.bat</code> (macOS / Linux: run with Node.js)</li>
+            <li>Node.js 20.12 or newer</li>
+            <li>FFmpeg 4.4 or newer on your PATH</li>
           </ul>
         </div>
         <div class="feature-card">
-          <h3>Missing‑info defaults</h3>
+          <h3>For writing the JSON</h3>
           <ul>
-            <li>Canvas 1080×1920; duration 10–20 s</li>
-            <li>Poppins (or Anton for bold headings)</li>
-            <li>Include one <code>lib:music/</code> track unless silence requested</li>
-            <li>Vary transitions; use uploaded filenames as src only if provided</li>
+            <li>Any AI chatbot (ChatGPT, Claude, Gemini or similar)</li>
+            <li>Motion Studio does not include an AI itself</li>
+            <li>Or write the JSON by hand; the full spec is included</li>
           </ul>
         </div>
         <div class="feature-card">
-          <h3>Motion variety &amp; discipline</h3>
+          <h3>Good to know</h3>
           <ul>
-            <li>Every visible layer gets start + in, staggered 0.15–0.4 s</li>
-            <li>Don't reuse one in type or one transition everywhere</li>
-            <li>Per‑char/word headlines, pop/elastic icons, draw lines, grow charts, counters for stats</li>
-            <li>One glow/shimmer/hue accent per slide; max two loops per layer</li>
-          </ul>
-        </div>
-        <div class="feature-card">
-          <h3>Readability &amp; safety</h3>
-          <ul>
-            <li>fontSize ≥ 40 on 1080‑wide canvas (captions ≥ 44)</li>
-            <li>Contrast against background; everything inside canvas</li>
-            <li>Validator‑error handling: reply with complete corrected JSON, not a patch</li>
-          </ul>
-        </div>
-        <div class="feature-card">
-          <h3>Not supported</h3>
-          <ul>
-            <li>QR codes, Lottie animations</li>
-            <li>Emoji glyphs in text</li>
-            <li>3D</li>
-            <li>SVG <code>A</code> arcs in <code>path.d</code></li>
-            <li>Per‑layer masks other than <code>group.clip</code></li>
-            <li>Unknown fields ignored + reported as warnings</li>
-            <li>Numeric fields accept numbers only (no "50%" or "center")</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <!-- SECTION: pre-flight checklist -->
-    <div class="feature-section">
-      <div class="section-title"><span class="accent"></span> Pre‑flight checklist (silent validation)</div>
-      <div class="feature-grid">
-        <div class="feature-card">
-          <h3>Validated before every render</h3>
-          <ul>
-            <li>Valid pretty‑printed JSON, one fence, nothing else</li>
-            <li>Even canvas dimensions; fps 1–120</li>
-            <li>Required fields present per layer type</li>
-            <li>Every <code>lib:</code> path exists in the library</li>
-            <li>Every external URL in known‑good table, user‑pasted, or verified</li>
-            <li>Every visible layer has start + in, staggered</li>
-            <li>Anchors are full combos; all type names from spec</li>
-            <li>Slide durations 3–8 s with transition overlap accounted for</li>
-            <li>No undocumented fields</li>
-          </ul>
-        </div>
-        <div class="feature-card">
-          <h3>Worked examples included in spec</h3>
-          <ul>
-            <li>Short vertical promo (neon "Welcome" on aurora)</li>
-            <li>Real images + custom font (Tux + Indian flag + Anton)</li>
-            <li>Failing‑URL fallback pattern</li>
-            <li>Typography/effects/transitions showcase</li>
-            <li>Data slide (counter in ₹ with en‑IN, bar chart, ring progress, karaoke captions)</li>
-            <li>Full 6‑slide generated video JSON (OpenLX promo)</li>
+            <li>Videos render offline on your own machine</li>
+            <li>Output: MP4, WebM, GIF, MOV</li>
+            <li>Edits are made as code; there is no drag-and-drop timeline</li>
+            <li>Not supported: QR codes, Lottie, emoji in text, 3D</li>
           </ul>
         </div>
       </div>
@@ -1087,8 +1040,27 @@
 
     <!-- ========== FOOTER ========== -->
     <div class="footer-note">
-      Motion Studio · JSON video engine · one‑time purchase Rs. 1999 · no download button, just results. · WhatsApp +91 75047 04502
+      Motion Studio · JSON video engine · one-time purchase Rs. 1,999 · WhatsApp +91 75047 04502
     </div>
   </div>
+  <script>
+    // Paste each YouTube video ID (the 11 characters after v=) here. Empty = "coming soon" placeholder.
+    const VIDEOS = { main: '', reel1: '', reel2: '', reel3: '' };
+
+    document.querySelectorAll('.slot').forEach((el) => {
+      const id = VIDEOS[el.dataset.video] || '';
+      if (/^[\w-]{11}$/.test(id)) {
+        const f = document.createElement('iframe');
+        f.src = 'https://www.youtube.com/embed/' + id;
+        f.title = el.dataset.title;
+        f.loading = 'lazy';
+        f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+        f.allowFullscreen = true;
+        el.replaceChildren(f);
+      } else {
+        el.textContent = 'Video coming soon';
+      }
+    });
+  </script>
 </body>
 </html>
